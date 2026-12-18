@@ -135,6 +135,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .cab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;align-items:end}
 .reel{aspect-ratio:16/9;background:#0a0a0a;display:block;width:100%}
 .reel p{color:#bdbab3;max-width:36ch}
+.pest{display:flex;gap:4px 28px;flex-wrap:wrap;margin-bottom:10px}.pest button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:baseline;gap:8px;font-weight:600;font-size:17px;color:#8a867e;border-bottom:2px solid transparent;align-self:center;line-height:42px}.pest button[aria-selected=true]{color:#111;border-color:#111}.pest button:hover{color:#111}.pest button:focus-visible{outline:2px solid #111;outline-offset:4px}.pest small{font-weight:400;font-size:14px;color:#8a867e}
 #cv h2{font:400 clamp(72px,9vw,120px)/.75 Mano,'Segoe Print',cursive;letter-spacing:0}.reel a{font:400 44px/.9 Mano,'Segoe Print',cursive;text-decoration:none}
 #cv h3{font-size:24px;font-weight:600;font-stretch:108%;line-height:1.15;margin:clamp(48px,6vw,80px) 0 16px}
 .cab p{margin-top:16px;max-width:52ch}
@@ -169,7 +170,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section id="cv">
  <div class="cab" id="about">
-  <video class="reel" controls playsinline preload="none" poster="clips/reel.jpg" src="clips/reel.mp4" aria-label="Reel"></video>
+  <div class="reels"><div class="pest" role="tablist" aria-label="Reels"><button type="button" role="tab" aria-selected="true" data-r="comp"><span data-en="Compositing reel" data-es="Reel de composición">Compositing reel</span> <small>1:35</small></button><button type="button" role="tab" aria-selected="false" data-r="fx"><span data-en="FX reel" data-es="Reel de FX">FX reel</span> <small>0:51</small></button></div><video class="reel" id="reel" controls playsinline preload="none" poster="clips/reel-comp.jpg" src="clips/reel-comp-1080.mp4" aria-label="Compositing reel"></video></div>
   <div><h2><span data-en="Reel and CV" data-es="Reel y CV">Reel and CV</span></h2><p><span data-en="More than 8 years in VFX for film, series and commercials. I take shots and sequences from turnover to final delivery, and coordinate artists, reviews and quality." data-es="Más de 8 años en VFX para cine, series y contenido comercial. Llevo planos y secuencias desde el turnover hasta la entrega final, y coordino artistas, revisiones y calidad.">More than 8 years in VFX for film, series and commercials. I take shots and sequences from turnover to final delivery, and coordinate artists, reviews and quality.</span></p>
   <div class="enl" id="contact"><a href="mailto:jean27rubio@gmail.com">jean27rubio@gmail.com</a><a href="https://www.linkedin.com/in/jean-sebastian-rubio-mendez-3206801a2/">LinkedIn</a><a href="https://www.instagram.com/lokojeans">Instagram</a><a id="pdf" href="CV_Jean_Sebastian_Rubio_EN.pdf"><span data-en="CV as PDF" data-es="CV en PDF">CV as PDF</span></a><a href="#dev"><span data-en="Apps and tools" data-es="Apps y herramientas">Apps and tools</span></a></div></div>
  </div>
@@ -217,6 +218,10 @@ put('exp',EXP,([y,e,c,d])=>`<li><span>${v(y)}</span><b>${e}</b><span><i>${v(c)}<
 document.querySelectorAll('.todo').forEach(x=>x.href='CV_Jean_Sebastian_Rubio_'+(k?'ES':'EN')+'.pdf');$('pdf').href=$('pdf2').href='CV_Jean_Sebastian_Rubio_'+(k?'ES':'EN')+'.pdf';document.querySelectorAll('.cvimg').forEach(i=>{i.src='cv/'+(k?'es':'en')+'-'+i.dataset.n+'.webp';i.alt=(k?'CV, página ':'CV, page ')+i.dataset.n;});$('idioma').textContent=k?'english':'español';$('idioma').setAttribute('aria-label',k?'Switch to English':'Cambiar a español');dispatchEvent(new Event('idioma'));}
 $('idioma').onclick=()=>idioma(document.documentElement.lang==='es'?'en':'es');idioma('en');
 }</script>
+<script>{const v=document.getElementById('reel'),bs=document.querySelectorAll('.pest button'),c=navigator.connection,q=((matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900)||(c&&c.saveData))?'720':'1080';let r='comp';
+const pon=n=>{r=n;const es=document.documentElement.lang==='es';bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.r===n));v.setAttribute('aria-label',n==='fx'?(es?'Reel de FX':'FX reel'):(es?'Reel de composición':'Compositing reel'));};
+const carga=n=>{const j=!v.paused;v.pause();v.poster='clips/reel-'+n+'.jpg';v.src='clips/reel-'+n+'-'+q+'.mp4';pon(n);if(j)v.play().catch(()=>{});};
+bs.forEach(b=>b.onclick=()=>{if(b.dataset.r!==r)carga(b.dataset.r);});v.src='clips/reel-comp-'+q+'.mp4';addEventListener('idioma',()=>pon(r));}</script>
 <script>{const vs=document.querySelectorAll('.apps video');if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='auto';e.target.play().catch(()=>{});}else e.target.pause();}),{rootMargin:'120px'});vs.forEach(v=>o.observe(v));}}</script>
 <script src="proyectos.js?v=fc1db2ea"></script>
 <script src="app.js?v=834f704b"></script>
