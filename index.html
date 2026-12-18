@@ -126,18 +126,40 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .exp li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.7fr);gap:4px 24px;padding:16px 0;border-top:1px solid #cfccc4}
 .canal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#0a0a0a;color:var(--w)}
 .canal li{padding:22px 20px 26px;border-top:1px solid #4a4742}.canal b{font-size:20px}.canal p{margin-top:8px;font-size:15px;color:#cfccc5}
+#dev{background:#070707;color:#f1efea;padding:clamp(48px,7vw,96px) max(5vw,20px) clamp(64px,8vw,112px)}
+#dev>*{max-width:1240px;margin-inline:auto}
+#dev h2{font:400 clamp(72px,9vw,120px)/.75 Mano,'Segoe Print',cursive;letter-spacing:0;margin-bottom:clamp(32px,4vw,56px)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:40px}
+.apps li{border-top:2px solid #f1efea;padding-top:16px}.apps a{display:block;text-decoration:none}
+.apps .m{display:block;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}.apps video{display:block;width:100%;height:100%;object-fit:cover}
+.apps b{display:block;font-size:22px;line-height:1.15;font-weight:600;margin-top:16px}.apps em{font-style:normal;font-weight:600;display:block;margin-top:6px;color:#cfccc5}.apps p{font-size:15px;color:#a9a6a0;margin-top:8px;max-width:46ch}
+.apps .ir{display:inline-block;margin-top:14px;font:400 32px/.9 Mano,'Segoe Print',cursive;padding-bottom:.16em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7C40 3 70 9 110 5S170 8 198 4' fill='none' stroke='%23f3efe6' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% 12px no-repeat}
+.apps a:hover .ir{translate:0 -2px}
+.apps .icono{display:flex;align-items:center;gap:6%;padding:0 7%;background:radial-gradient(circle at 30% 50%,#e8b43a,#d6a024 70%)}
+.apps .icono img{height:76%;width:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 10px 30px rgba(60,30,0,.35)}
+.apps .icono img.nom{height:auto;flex:1 1 0;width:0;aspect-ratio:auto;border-radius:0;box-shadow:none;rotate:-3deg}
+
 @media(min-width:1150px){.canal{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.canal{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.cab{grid-template-columns:minmax(0,1fr)}.fila li,.exp li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="cv">
  <div class="cab" id="about">
   <video class="reel" controls playsinline preload="none" poster="clips/reel.jpg" src="clips/reel.mp4" aria-label="Reel"></video>
   <div><h2><span data-en="Reel and CV" data-es="Reel y CV">Reel and CV</span></h2><p><span data-en="More than 8 years in VFX for film, series and commercials. I take shots and sequences from turnover to final delivery, and coordinate artists, reviews and quality." data-es="Más de 8 años en VFX para cine, series y contenido comercial. Llevo planos y secuencias desde el turnover hasta la entrega final, y coordino artistas, revisiones y calidad.">More than 8 years in VFX for film, series and commercials. I take shots and sequences from turnover to final delivery, and coordinate artists, reviews and quality.</span></p>
-  <div class="enl" id="contact"><a href="mailto:jean27rubio@gmail.com">jean27rubio@gmail.com</a><a href="https://www.linkedin.com/in/jean-sebastian-rubio-mendez-3206801a2/">LinkedIn</a><a href="https://www.instagram.com/lokojeans">Instagram</a><a id="pdf" href="CV_Jean_Sebastian_Rubio_EN.pdf"><span data-en="CV as PDF" data-es="CV en PDF">CV as PDF</span></a><a href="dev.html"><span data-en="Apps and tools" data-es="Apps y herramientas">Apps and tools</span></a></div></div>
+  <div class="enl" id="contact"><a href="mailto:jean27rubio@gmail.com">jean27rubio@gmail.com</a><a href="https://www.linkedin.com/in/jean-sebastian-rubio-mendez-3206801a2/">LinkedIn</a><a href="https://www.instagram.com/lokojeans">Instagram</a><a id="pdf" href="CV_Jean_Sebastian_Rubio_EN.pdf"><span data-en="CV as PDF" data-es="CV en PDF">CV as PDF</span></a><a href="#dev"><span data-en="Apps and tools" data-es="Apps y herramientas">Apps and tools</span></a></div></div>
  </div>
  <h3 id="projects"><span data-en="Selected projects" data-es="Proyectos destacados">Selected projects</span></h3><ul class="dest" id="dest"></ul>
  <h3><span data-en="VFX leadership and other credits" data-es="Liderazgo VFX y otros créditos">VFX leadership and other credits</span></h3><ul class="fila" id="otros"></ul>
  <h3><span data-en="Experience" data-es="Experiencia">Experience</span></h3><ol class="exp" id="exp"></ol>
  <h3><span data-en="Technical skills" data-es="Especialidad técnica">Technical skills</span></h3><ul class="canal" id="esp"></ul>
+
+</section>
+<section id="dev" aria-labelledby="dev-t">
+ <h2 id="dev-t"><span data-en="Apps and tools" data-es="Apps y herramientas">Apps and tools</span></h2>
+ <ul class="apps">
+  <li><a href="afanados/"><span class="m icono"><img src="afanados/icono.webp" alt="" width="512" height="512" loading="lazy"><img class="nom" src="afanados/placa.webp" alt="Afanados" width="1058" height="600" loading="lazy"></span><b>Afanados</b><em><span data-en="Mobile game, Godot 4" data-es="Juego para celular, Godot 4">Mobile game, Godot 4</span></em><p><span data-en="An endless runner for Android set in the streets of Bogotá, with characters from the city, each with its own motion capture. Coming soon to Google Play." data-es="Un endless runner para Android ambientado en las calles de Bogotá, con personajes de la ciudad, cada uno con su propia captura de movimiento. Pronto en Google Play.">An endless runner for Android set in the streets of Bogotá, with characters from the city, each with its own motion capture. Coming soon to Google Play.</span></p><span class="ir"><span data-en="see the game" data-es="ver el juego">see the game</span></span></a></li>
+  <li><a href="sss360.html"><span class="m"><video src="videos/sss360-demo.mp4" poster="img/sss360-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video></span><b>SSS360</b><em><span data-en="AI tool, 360° photogrammetry" data-es="Herramienta IA, fotogrametría 360°">AI tool, 360° photogrammetry</span></em><p><span data-en="Turns 360° video into clean photogrammetry plates for Gaussian Splatting: AI masks out skies, rigs and people, and packages the views for RealityCapture." data-es="Convierte vídeo 360° en planos limpios de fotogrametría para Gaussian Splatting: la IA enmascara cielos, rigs y personas, y empaqueta las vistas para RealityCapture.">Turns 360° video into clean photogrammetry plates for Gaussian Splatting: AI masks out skies, rigs and people, and packages the views for RealityCapture.</span></p><span class="ir"><span data-en="see the tool" data-es="ver la herramienta">see the tool</span></span></a></li>
+  <li><a href="https://github.com/LokoJeans27/MocapOS" target="_blank" rel="noopener"><span class="m"><video src="videos/mocapos-demo.mp4" poster="img/mocapos-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video></span><b>MocapOS</b><em><span data-en="Open source, motion capture" data-es="Código abierto, captura de movimiento">Open source, motion capture</span></em><p><span data-en="Full-body and hands motion capture from a single video, with no suits or markers. A one-click pipeline on GVHMR and HaMeR with a desktop app." data-es="Captura de movimiento de cuerpo y manos desde un solo vídeo, sin trajes ni marcadores. Un pipeline de un clic sobre GVHMR y HaMeR con app de escritorio.">Full-body and hands motion capture from a single video, with no suits or markers. A one-click pipeline on GVHMR and HaMeR with a desktop app.</span></p><span class="ir"><span data-en="see it on GitHub" data-es="ver en GitHub">see it on GitHub</span></span></a></li>
+ </ul>
 </section>
 <script>{
 const $=i=>document.getElementById(i),put=(i,d,f)=>$(i).innerHTML=d.map(f).join('');
@@ -167,6 +189,7 @@ put('exp',EXP,([y,e,d])=>`<li><span>${v(y)}</span><b>${e}</b><span>${v(d)}</span
 $('pdf').href='CV_Jean_Sebastian_Rubio_'+(k?'ES':'EN')+'.pdf';$('idioma').textContent=k?'english':'español';$('idioma').setAttribute('aria-label',k?'Switch to English':'Cambiar a español');dispatchEvent(new Event('idioma'));}
 $('idioma').onclick=()=>idioma(document.documentElement.lang==='es'?'en':'es');idioma('en');
 }</script>
+<script>{const vs=document.querySelectorAll('.apps video');if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='auto';e.target.play().catch(()=>{});}else e.target.pause();}),{rootMargin:'120px'});vs.forEach(v=>o.observe(v));}}</script>
 <script src="proyectos.js?v=49fd3fda"></script>
 <script src="app.js?v=c04de078"></script>
 </body></html>

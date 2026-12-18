@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afanados · A runner through Bogotá | Jean Sebastián Rubio</title>
+<link rel="canonical" href="https://jeansebastianrubio.com/afanados/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Afanados, an endless runner for Android set in the streets of Bogotá, Colombia. By Jean Sebastián Rubio.">
+<meta name="author" content="Jean Sebastián Rubio">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Afanados · A runner through Bogotá">
+<meta property="og:description" content="An endless runner for Android set in the streets of Bogotá, Colombia.">
+<meta property="og:image" content="https://jeansebastianrubio.com/afanados/afanados.jpg">
+<meta property="og:url" content="https://jeansebastianrubio.com/afanados/">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Mano;src:url(../mano.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Archivo;src:url(../archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--k:#070808;--w:#f3efe6;--mid:#979d99}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:#dfe2dd;font:400 18px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ul,dl{margin:0;padding:0;list-style:none}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tira{position:sticky;top:0;z-index:2;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:0 24px;padding:0 max(4vw,18px);background:linear-gradient(rgba(7,8,8,.9),#070808)}
+.tira a,.tira button{font:400 34px/1 Mano,"Segoe Print",cursive;color:var(--w);background:none;border:0;min-height:44px;padding:0 4px;display:inline-flex;align-items:center;text-decoration:none}
+.tira a:hover,.tira button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+main{padding:clamp(32px,6vh,72px) max(4vw,18px) 72px}
+main>*{max-width:1280px;margin-inline:auto}
+h1{margin:0;line-height:0}h1 img{display:block;width:min(100%,560px);height:auto;rotate:-2deg}
+.lema{font:400 clamp(30px,3.6vw,46px)/1 Mano,"Segoe Print",cursive;color:#cfc9be;margin-top:.5em;rotate:-1.5deg;width:max-content;max-width:100%}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px);align-items:start}
+.tel{justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #151716,0 30px 80px rgba(0,0,0,.6)}
+.tel video{display:block;width:100%;height:100%;object-fit:cover}
+.texto p{font-size:clamp(20px,1.7vw,24px);line-height:1.45;max-width:36em}.texto p+p{margin-top:1em}
+.texto .estado{display:inline-block;margin-top:28px;font:400 40px/1 Mano,"Segoe Print",cursive;color:var(--w);padding-bottom:.16em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7C40 3 70 9 110 5S170 8 198 4' fill='none' stroke='%23f3efe6' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% 12px no-repeat}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24px;margin-top:40px;font-size:17px}dt{color:var(--mid)}dd{margin:0}
+footer{max-width:1280px;margin:clamp(64px,9vw,128px) auto 0;padding:24px max(4vw,18px) 48px;border-top:1px solid #2a2d2b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:16px;color:var(--mid)}
+footer a{color:#dfe2dd;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.tira a,.tira button{font-size:29px}}
+</style></head><body>
+<nav class="tira" aria-label="Site">
+ <a href="/#dev"><span data-en="← apps and tools" data-es="← apps y herramientas">← apps and tools</span></a>
+ <button type="button" id="idioma">español</button>
+</nav>
+<main>
+ <h1><img src="placa.webp" alt="Afanados" width="1058" height="600"></h1>
+ <p class="lema"><span data-en="a runner through the streets of Bogotá" data-es="un runner por las calles de Bogotá">a runner through the streets of Bogotá</span></p>
+ <div class="dos">
+  <div class="tel"><video src="afanados.mp4" poster="afanados.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Afanados gameplay"></video></div>
+  <div class="texto">
+   <p><span data-en="An endless runner for Android set in Bogotá. You run down the middle of the street dodging parked buses, jump from roof to roof, run beneath the viaduct and cross La Candelaria, with rain that opens potholes in the road." data-es="Un endless runner para Android ambientado en Bogotá. Corres por la mitad de la calle esquivando buses parados, saltas de techo en techo, pasas por debajo del viaducto y cruzas La Candelaria, con lluvia que abre huecos en la calle.">An endless runner for Android set in Bogotá. You run down the middle of the street dodging parked buses, jump from roof to roof, run beneath the viaduct and cross La Candelaria, with rain that opens potholes in the road.</span></p>
+   <p><span data-en="A stylised, cartoon-like 3D world. Every character comes from the city and has its own motion capture, and the power-ups come from the city too: a piggy bank that pulls in coins and a ruana that saves you from a crash." data-es="Un 3D estilizado, de dibujos animados. Cada personaje sale de la ciudad y tiene su propia captura de movimiento, y los poderes también son de aquí: un marranito que atrae las monedas y una ruana que te salva de un choque.">A stylised, cartoon-like 3D world. Every character comes from the city and has its own motion capture, and the power-ups come from the city too: a piggy bank that pulls in coins and a ruana that saves you from a crash.</span></p>
+   <p class="estado"><span data-en="coming soon to Google Play" data-es="pronto en Google Play">coming soon to Google Play</span></p>
+   <dl>
+    <dt><span data-en="Role" data-es="Rol">Role</span></dt><dd><span data-en="Game design, art direction and pipeline" data-es="Diseño del juego, dirección de arte y pipeline">Game design, art direction and pipeline</span></dd>
+    <dt><span data-en="Engine" data-es="Motor">Engine</span></dt><dd>Godot 4, GDScript, Jolt</dd>
+    <dt>3D</dt><dd><span data-en="Blender, Tripo, video motion capture" data-es="Blender, Tripo, captura de movimiento desde vídeo">Blender, Tripo, video motion capture</span></dd>
+    <dt><span data-en="Platform" data-es="Plataforma">Platform</span></dt><dd>Android</dd>
+   </dl>
+  </div>
+ </div>
+</main>
+<footer>
+ <span>Afanados · Habitación 101 · Bogotá, Colombia</span>
+ <a href="privacidad.html"><span data-en="Privacy policy (in Spanish)" data-es="Política de privacidad">Privacy policy (in Spanish)</span></a>
+</footer>
+<script>{
+const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]);const b=document.getElementById('idioma');b.textContent=l==='es'?'english':'español';b.setAttribute('aria-label',l==='es'?'Switch to English':'Cambiar a español');};
+document.getElementById('idioma').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+set((navigator.language||'').toLowerCase().startsWith('es')?'es':'en');
+}</script>
+</body></html>
